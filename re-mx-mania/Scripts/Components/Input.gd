@@ -9,10 +9,10 @@ signal btn4(inputTimestamp: float, isDown: bool)
 signal btnFX(inputTimestamp: float, isDown: bool)
 signal btnScratch(inputTimestamp: float, isDown: bool)
 
-# Used to get the current YVelocity!
+## Used to get the current YVelocity!
 signal mouseMoved(inputTimestamp: float, YVelocity: float)
 
-# Used to get whether or not the mouse is moving at all
+## Used to get whether or not the mouse is moving at all
 signal mouseMoving(inputTimestamp: float, isMoving: bool, YDirection : int)
 
 var songPos : float = -100000

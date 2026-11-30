@@ -211,7 +211,7 @@ func scratchJudge(inputTime: float, YDirection: int, _isMoving: bool) -> void:
 	
 	var currentNote = notes[GlobalEnums.trackIDs.SCRATCH_TRACK][scratchTrack.nextNoteIndex]
 	
-	if !"Subnotes" in currentNote:
+	if !"Subnotes" in currentNote or currentNote["Subnotes"].is_empty():
 		print("Invalid ScratchNote")
 		return
 		
@@ -242,19 +242,19 @@ func scratchJudge(inputTime: float, YDirection: int, _isMoving: bool) -> void:
 			GlobalEnums.scratchEnum.DOWN:
 				if YDirection == 1:
 					@warning_ignore("standalone_ternary")
-					scratchNoteHit(judgement, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
+					scratchNoteHit(GlobalEnums.judgementEnum.PERFECT, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
 				else:
 					scratchNoteMiss(currentNote)
 			GlobalEnums.scratchEnum.COMBINATION:
 				if YDirection != 0:
 					@warning_ignore("standalone_ternary")
-					scratchNoteHit(judgement, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
+					scratchNoteHit(GlobalEnums.judgementEnum.PERFECT, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
 				else:
 					scratchNoteMiss(currentNote)
 			GlobalEnums.scratchEnum.UP:
 				if YDirection == -1:
 					@warning_ignore("standalone_ternary")
-					scratchNoteHit(judgement, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
+					scratchNoteHit(GlobalEnums.judgementEnum.PERFECT, offset, currentNote) if judgement != GlobalEnums.judgementEnum.MISS else scratchNoteMiss(currentNote)
 				else:
 					scratchNoteMiss(currentNote)
 			_:
