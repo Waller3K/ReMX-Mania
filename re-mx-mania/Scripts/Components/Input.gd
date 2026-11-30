@@ -31,13 +31,13 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	# Pressed Triggers
-	if event.is_action_pressed("BTN 1"):
+	if event.is_action_pressed("BTN 1") || event.is_action_pressed("BTN 1 ALT"):
 		btn1.emit(songPos, true)
-	elif event.is_action_pressed("BTN 2"):
+	elif event.is_action_pressed("BTN 2") || event.is_action_pressed("BTN 2 ALT"):
 		btn2.emit(songPos, true)
-	elif event.is_action_pressed("BTN 3"):
+	elif event.is_action_pressed("BTN 3") || event.is_action_pressed("BTN 3 ALT"):
 		btn3.emit(songPos, true)
-	elif event.is_action_pressed("BTN 4"):
+	elif event.is_action_pressed("BTN 4") || event.is_action_pressed("BTN 4 ALT"):
 		btn4.emit(songPos, true)
 	elif event.is_action_pressed("BTN FX"):
 		btnFX.emit(songPos, true)
@@ -46,13 +46,13 @@ func _input(event: InputEvent) -> void:
 		btnScratch.emit(songPos, true)
 	
 	# Released Triggers
-	if event.is_action_released("BTN 1"):
+	if event.is_action_released("BTN 1") || event.is_action_released("BTN 1 ALT"):
 		btn1.emit(songPos, false)
-	elif event.is_action_released("BTN 2"):
+	elif event.is_action_released("BTN 2") || event.is_action_released("BTN 2 ALT"):
 		btn2.emit(songPos, false)
-	elif event.is_action_released("BTN 3"):
+	elif event.is_action_released("BTN 3") || event.is_action_released("BTN 3 ALT"):
 		btn3.emit(songPos, false)
-	elif event.is_action_released("BTN 4"):
+	elif event.is_action_released("BTN 4") || event.is_action_released("BTN 4 ALT"):
 		btn4.emit(songPos, false)
 	elif event.is_action_released("BTN FX"):
 		btnFX.emit(songPos, false)
@@ -88,6 +88,11 @@ func _input(event: InputEvent) -> void:
 			isMouseMoving = true
 		
 		lastMoveSongPos = songPos
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action("Pause"):
+		SceneManager.pauseChart(songPos)
+		#GlobalStates.isPaused = true
 
 func _onSongUpdate(songPosition: float) -> void:
 	songPos = songPosition * 1000

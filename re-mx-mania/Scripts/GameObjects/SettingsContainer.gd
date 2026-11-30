@@ -42,6 +42,10 @@ var actionDict : Dictionary = {
 	"BTN 2" : "Button B",
 	"BTN 3" : "Button C",
 	"BTN 4" : "Button D",
+	"BTN 1 ALT" : "Button A (Alt)",
+	"BTN 2 ALT" : "Button B (Alt)",
+	"BTN 3 ALT" : "Button C (Alt)",
+	"BTN 4 ALT" : "Button D (Alt)",
 	"BTN FX" : "FX Button",
 	"BTN SCRATCH" : "Scratch Button"
 }
@@ -74,7 +78,9 @@ func initDirHeader():
 
 ## Creates an a list of action remap buttons from the actions in the actionDict
 func createActionList():
-	InputMap.load_from_project_settings()
+	if GlobalStates.inputMapInitialized == false:
+		InputMap.load_from_project_settings()
+		GlobalStates.inputMapInitialized = true
 	
 	# Clears the actionList
 	for item in actionList.get_children():

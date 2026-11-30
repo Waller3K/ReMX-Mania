@@ -71,6 +71,9 @@ func spawnNotes(songPos: float):
 				pass
 		
 		if spawnPos > chart.notes[track][spawnIndexs[track]]["Pos"]:
+			if inactiveNotes.is_empty():
+				push_error("Note pool overflow! Tried spawning too many notes!")
+				continue
 			var newNote = inactiveNotes.pop_back()
 			newNote.activate(
 				track, 

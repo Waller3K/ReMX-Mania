@@ -30,5 +30,9 @@ func loadMainMenu():
 func loadStory():
 	get_tree().change_scene_to_file("res://Scenes/demo_story.tscn")
 
+## takes in the song position that the chart was paused at in milleseconds.
+func pauseChart(_pausedAt : float):
+	loadSongSelect()
+
 func quit():
 	get_tree().quit()

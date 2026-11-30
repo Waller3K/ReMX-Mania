@@ -6,7 +6,7 @@ const DEFAULT_CHART_SOURCE : String = "res://Charts/"
 ## OS's AppData folder. 
 const CHARTS_DEST : String = "user://Charts"
 ## The number of note object in the note spawn pool
-const 	NOTE_POOL_SIZE	: 	int 	= 50
+const 	NOTE_POOL_SIZE	: 	int 	= 500
 ## The maximum number of tracks allowed in the game
 const 	MAX_TRACK_COUNT : 	int 	= 4
 ## The minimum number of tracks allowed in the game
@@ -31,9 +31,9 @@ const 	TICK_INTERVAL	:	float 	= 0.1 # In seconds
 ## 0.01 - 0.09 is Pre-Alpha
 ## 0.1 - 0.9 is Alpha and Beta
 ## 1.0 + is final release!
-const	VERSION	 		:	float	= 0.015 # Pre-Alpha 1.5
+const	VERSION	 		:	float	= 0.016 # Pre-Alpha 1.6
 
-var isDebug : bool = true
+var isDebug : bool = false
 
 #The timing window variables (Hard coded for now) in ms
 var perfectTiming: float		= 16.67
@@ -89,6 +89,11 @@ var gradeThresholds : Array[float] = [
 var mainTrackXPos : Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var mainNoteWidth : float = 0.0
 var scratchNoteWidth : float = 0.0
+
+## A global bool that is true when the chart player is paused
+var isPaused : bool = false
+
+var inputMapInitialized : bool = false
 
 #Global Functions
 
