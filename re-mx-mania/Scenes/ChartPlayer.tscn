@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://qpshe4hmqvh2" path="res://Assets/Textures/Record.png" id="17_ns6q8"]
 [ext_resource type="Script" uid="uid://cuwgkwvv5v555" path="res://Scripts/GameObjects/RecordNode.gd" id="18_dr58h"]
 [ext_resource type="Script" uid="uid://h857c3k62lnp" path="res://Scripts/GameObjects/judgementSprite.gd" id="19_cjj0x"]
-[ext_resource type="Texture2D" uid="uid://cpri6l7us2i7u" path="res://Assets/BG Art/TempGameplayBG.png" id="21_frq57"]
+[ext_resource type="Texture2D" uid="uid://dbt1jmnib2wdo" path="res://Assets/BG Art/Gameplay BGs/stadium.png" id="21_frq57"]
 
 [sub_resource type="SystemFont" id="SystemFont_cijmt"]
 
@@ -69,22 +69,19 @@ emission = Color(0.14903358, 0.5791462, 0.7684444, 1)
 emission_energy_multiplier = 0.54
 backlight = Color(1, 1, 1, 1)
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ao0qo"]
-panorama = ExtResource("21_frq57")
-
-[sub_resource type="Sky" id="Sky_txxkg"]
-sky_material = SubResource("PanoramaSkyMaterial_ao0qo")
-
-[sub_resource type="Environment" id="Environment_5pscq"]
-background_mode = 2
-sky = SubResource("Sky_txxkg")
+[sub_resource type="ViewportTexture" id="ViewportTexture_dalwh"]
+viewport_path = NodePath("3DScene")
 
 [node name="Main" type="Node3D" unique_id=751108881]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1718501891]
+[node name="3DScene" type="SubViewport" parent="." unique_id=358785794]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+
+[node name="Camera3D" type="Camera3D" parent="3DScene" unique_id=1718501891]
 transform = Transform3D(-1, -7.1054274e-15, 8.742279e-08, 5.8917546e-08, 0.7387878, 0.6739383, -6.458688e-08, 0.6739383, -0.7387878, 0, 4.5391345, -3.2908804)
 
-[node name="UI" type="Control" parent="Camera3D" unique_id=1367835605]
+[node name="UI" type="Control" parent="3DScene/Camera3D" unique_id=1367835605]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,7 +91,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Debug Menu" type="VBoxContainer" parent="Camera3D/UI" unique_id=1464947387 node_paths=PackedStringArray("FPSLable", "SongPositionLable", "trackActiveBoolLable", "trackNextNoteIndexLabel")]
+[node name="Debug Menu" type="VBoxContainer" parent="3DScene/Camera3D/UI" unique_id=1464947387 node_paths=PackedStringArray("FPSLable", "SongPositionLable", "trackActiveBoolLable", "trackNextNoteIndexLabel")]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -104,25 +101,25 @@ SongPositionLable = NodePath("SongPosCounter")
 trackActiveBoolLable = NodePath("TrackActiveLabel")
 trackNextNoteIndexLabel = NodePath("TrackNNILabel")
 
-[node name="FPSCounter" type="Label" parent="Camera3D/UI/Debug Menu" unique_id=1576779047]
+[node name="FPSCounter" type="Label" parent="3DScene/Camera3D/UI/Debug Menu" unique_id=1576779047]
 layout_mode = 2
 text = "FPS Counter"
 label_settings = SubResource("LabelSettings_5pscq")
 
-[node name="SongPosCounter" type="Label" parent="Camera3D/UI/Debug Menu" unique_id=163628851]
+[node name="SongPosCounter" type="Label" parent="3DScene/Camera3D/UI/Debug Menu" unique_id=163628851]
 layout_mode = 2
 text = "SongPos"
 label_settings = SubResource("LabelSettings_txxkg")
 
-[node name="TrackActiveLabel" type="Label" parent="Camera3D/UI/Debug Menu" unique_id=1714621001]
+[node name="TrackActiveLabel" type="Label" parent="3DScene/Camera3D/UI/Debug Menu" unique_id=1714621001]
 layout_mode = 2
 text = "Track Active Bools: "
 
-[node name="TrackNNILabel" type="Label" parent="Camera3D/UI/Debug Menu" unique_id=1498440907]
+[node name="TrackNNILabel" type="Label" parent="3DScene/Camera3D/UI/Debug Menu" unique_id=1498440907]
 layout_mode = 2
 text = "Track Next Note Indexes: "
 
-[node name="ScoreContainer" type="VBoxContainer" parent="Camera3D/UI" unique_id=944520512 node_paths=PackedStringArray("scoreLabel")]
+[node name="ScoreContainer" type="VBoxContainer" parent="3DScene/Camera3D/UI" unique_id=944520512 node_paths=PackedStringArray("scoreLabel")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -133,7 +130,7 @@ grow_horizontal = 0
 script = ExtResource("2_frq57")
 scoreLabel = NodePath("ScoreLabel")
 
-[node name="ScoreLabel" type="Label" parent="Camera3D/UI/ScoreContainer" unique_id=1498000288]
+[node name="ScoreLabel" type="Label" parent="3DScene/Camera3D/UI/ScoreContainer" unique_id=1498000288]
 layout_mode = 2
 text = "Score : "
 label_settings = SubResource("LabelSettings_ao0qo")
@@ -236,8 +233,16 @@ light_color = Color(0.58000004, 0.8110001, 1, 1)
 light_energy = 1.547
 sky_mode = 1
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=458360665]
-environment = SubResource("Environment_5pscq")
+[node name="BGTexture" type="TextureRect" parent="." unique_id=1739567493]
+offset_right = 1919.52
+offset_bottom = 1080.0
+texture = ExtResource("21_frq57")
+expand_mode = 1
+
+[node name="ViewportTexture" type="TextureRect" parent="." unique_id=1715699319]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = SubResource("ViewportTexture_dalwh")
 
 [connection signal="chartCreated" from="Composer" to="AudioStreamPlayer" method="_onChartCreated"]
 [connection signal="chartCreated" from="Composer" to="Judge" method="_onChartCreated"]
@@ -246,7 +251,7 @@ environment = SubResource("Environment_5pscq")
 [connection signal="chartCreated" from="Composer" to="GameObjects/MainTrack/NoteButtonNode" method="_onChartCreated"]
 [connection signal="chartEnded" from="AudioStreamPlayer" to="GameManager" method="_onChartEnded"]
 [connection signal="finished" from="AudioStreamPlayer" to="AudioStreamPlayer" method="_onFinished"]
-[connection signal="songUpdate" from="AudioStreamPlayer" to="Camera3D/UI/Debug Menu" method="_onSongUpdate"]
+[connection signal="songUpdate" from="AudioStreamPlayer" to="3DScene/Camera3D/UI/Debug Menu" method="_onSongUpdate"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="Input" method="_onSongUpdate"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="Judge" method="_onSongUpdate"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="NoteManager" method="_onSongUpdate"]
@@ -265,7 +270,7 @@ environment = SubResource("Environment_5pscq")
 [connection signal="mouseMoved" from="Input" to="Judge" method="_onMouseMoved"]
 [connection signal="mouseMoved" from="Input" to="GameObjects/ScratchTrack/RecordNode/RecordMesh" method="_onMouseMoved"]
 [connection signal="mouseMoving" from="Input" to="Judge" method="_onMouseMoving"]
-[connection signal="debugInfo" from="Judge" to="Camera3D/UI/Debug Menu" method="_onDebugInfo"]
+[connection signal="debugInfo" from="Judge" to="3DScene/Camera3D/UI/Debug Menu" method="_onDebugInfo"]
 [connection signal="holdBroken" from="Judge" to="AudioStreamPlayer" method="_onHoldBroken"]
 [connection signal="holdBroken" from="Judge" to="GameManager" method="_onHoldBroken"]
 [connection signal="holdBroken" from="Judge" to="GameObjects/JudgementSprite" method="_onHoldBroken"]
@@ -288,5 +293,5 @@ environment = SubResource("Environment_5pscq")
 [connection signal="scratchHit" from="Judge" to="AudioStreamPlayer" method="_onScratchHit"]
 [connection signal="scratchHit" from="Judge" to="GameManager" method="_onScratchHit"]
 [connection signal="scratchHit" from="Judge" to="NoteManager" method="_onScratchHit"]
-[connection signal="scoreUpdate" from="GameManager" to="Camera3D/UI/ScoreContainer" method="_onScoreUpdate"]
+[connection signal="scoreUpdate" from="GameManager" to="3DScene/Camera3D/UI/ScoreContainer" method="_onScoreUpdate"]
 [connection signal="startSong" from="GameManager" to="AudioStreamPlayer" method="_onSongStarted"]

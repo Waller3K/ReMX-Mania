@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fyokfaxv8wgy"
-path="res://.godot/imported/Xander Render Test.png-290c55c1286650867b82aece65e69e1a.ctex"
+uid="uid://beacbi31e02va"
+path="res://.godot/imported/DJSenseA_Front_Flat.png-6392e9ffbfc92a65eb1dc833ed20225e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Character Art/Xander Render Test.png"
-dest_files=["res://.godot/imported/Xander Render Test.png-290c55c1286650867b82aece65e69e1a.ctex"]
+source_file="res://Assets/Character Art/DJ Sense-A/DJSenseA_Front_Flat.png"
+dest_files=["res://.godot/imported/DJSenseA_Front_Flat.png-6392e9ffbfc92a65eb1dc833ed20225e.ctex"]
 
 [params]
 

@@ -1,0 +1,42 @@
+[background arg="res://Assets/BG Art/TEMP_Brick_wall BG.png" fade="0.0"]
+join flatXander left
+narrator: Xander walks over to the poster and examines it.
+flatXander: Hmm… an… ‘Open call’?
+narrator: Xander thinks for a moment, and reaches out to the poster taking it off of the wall.
+flatXander: This could be my chance! It looks like I still have a few days before submissions close!
+leave flatXander
+[background arg="res://Assets/BG Art/XanderRoom_Flats.png" fade="0.0"]
+join flatXander left
+narrator: Looking around the room, Xander places the rolled up poster next to his bed leaned against the wall, and sits at his desk starting up his laptop.
+narrator: He opens up his web browser and begins slowly typing in the website that was listed at the bottom of the poster
+flatXander: submit.ReMXMania.co.us… Ok got it!  Now let’s see.
+flatXander: ‘Ready to compete for your chance to become the next big thing?! Follow these simple instructions to apply to the competition!’
+flatXander: Step 1 \: Submit a demo track showcasing your best music.\
+Step 2 \: Grab a camera, and introduce yourself! Tell us your story, what inspires you, and why you should be the next big thing!\
+Step 3 \: Accept our terms and conditions and click submit!’
+flatXander: Alright. Seems easy enough.
+narrator: Xander turns on his webcam and begins his self introduction
+flatXander: Hello! I’m Xander also known by my producer name ∀T1A$.
+flatXander: I’m 22 years old, and I have always been told that I’d be destined for greatness one day. I make experimental EDM music inspired by my favorite artist Iiluminous, and hope to follow in her footsteps in becoming the next ReMX Mania champion and working with Epithetic Sounds.
+flatXander: I’ve been making music since I was a little kid, and put on my first concerts around the neighborhood with a speaker I would borrow from my older brother's room.
+narrator: Xander chuckles to himself remembering his brother chasing him around house when he realized that his brother had taken his speaker outside
+flatXander: ...I think I’ll be the next big thing because I bring to the table a passion and hunger unlike anyone else, and because when I want something… nothing can stop me from getting it!
+leave --All--
+[background fade="0.1" wait="true"]
+[background arg="res://Assets/BG Art/TEMP_Mansion.png" fade="0.1" wait="true"]
+join flatXander left
+narrator: Xander stands staring uncomprehendingly at the massive mansion that lays before him.
+flatXander: ...Wow...
+unknown: Yo! You must be my new protégé ! Xander, yeah?
+narrator: Xander startles turning around to look at the source of the sudden voice.
+join DJSenseA right
+DJSenseA: Whoa, relax bro didn’t mean to scare you.
+narrator: The older man chuckles
+flatXander: Nah, you good unc. You must be DJ Sense-A.
+DJSenseA: Yo ‘unc’ is wild, and you say that like you don’t already know who I am.
+flatXander: Oh my bad… was I supposed to?
+narrator: DJ Sense-A’s face falls. As he looks Xander up and down. He then shakes his head
+DJSenseA: Looks like I have my work cut out for me… Come here, I’ll show you the studio.
+leave DJSenseA
+flatXander: Wait up!
+leave flatXander

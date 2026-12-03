@@ -29,10 +29,15 @@ Dialogic="*uid://ds2q0uclmolvu"
 [dialogic]
 
 directories/dch_directory={
-"XanderDemo": "res://Dialogic/Characters/XanderDemo.dch"
+"DJSenseA": "res://Dialogic/Characters/DJ Sense-A/DJSenseA.dch",
+"XanderDemo": "res://Dialogic/Characters/XanderDemo.dch",
+"flatXander": "res://Dialogic/Characters/Xander/flatXander.dch",
+"narrator": "res://Dialogic/Characters/Utils/narrator.dch",
+"unknown": "res://Dialogic/Characters/Utils/unknown.dch"
 }
 directories/dtl_directory={
-"classDemo": "res://Dialogic/Timelines/classDemo.dtl"
+"classDemo": "res://Dialogic/Timelines/classDemo.dtl",
+"demoTimelinePart1": "res://Dialogic/Timelines/demoTimelinePart1.dtl"
 }
 layout/style_directory={}
 layout/style_list=[]
