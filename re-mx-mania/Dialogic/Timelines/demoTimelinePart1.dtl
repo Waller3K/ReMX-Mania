@@ -40,3 +40,17 @@ DJSenseA: Looks like I have my work cut out for me… Come here, I’ll show you
 leave DJSenseA
 flatXander: Wait up!
 leave flatXander
+[background fade="0.0"]
+[background arg="res://Assets/BG Art/SenseADojo_Flats.png" fade="0.0"]
+join DJSenseA right
+join flatXander left
+flatXander: Wow! I don’t think I’ve ever seen a nicer studio!
+DJSenseA: Ah young one, you best get used to this, as after my tutelage, you too will have a space of such quality.
+narrator: Xander shot DJ Sense-A a confused glance as DJ Sense-A continued speaking in what Xander thought was the worst Mr. Miyagi or Master Splinter impression he had ever heard, with a touch of Yoda sprinkled in for good measure.
+DJSenseA: I was like you not so long ago, young, inexperienced, unskilled, vaguely ridiculous…
+narrator: Xander gave DJ Sense-A an offended look.
+flatXander: Oh I’m the ridiculous one. And what’s with that voice!? That’s gotta be racist.
+narrator: DJ Sense-A ignored Xander’s comments
+DJSenseA: BUT! With help from myself, I will transform you into a great artist! Now, go to your station there. It’s time to show me what you can do!
+leave --All--
+[end_timeline]
