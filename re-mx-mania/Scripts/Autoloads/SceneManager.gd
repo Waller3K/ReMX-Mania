@@ -19,6 +19,7 @@ func loadResultsScreen(chartResults : Results) -> void:
 	get_tree().change_scene_to_file("res://Scenes/Results.tscn")
 
 func loadSongSelect():
+	GlobalStates.currentChartData = null
 	get_tree().change_scene_to_file("res://Scenes/SongSelect.tscn")
 
 func loadSettingsMenu():

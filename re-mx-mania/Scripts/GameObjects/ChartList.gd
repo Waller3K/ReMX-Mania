@@ -1,6 +1,7 @@
 extends Control
 
-var chartButton = Button.new()
+const placeholderTexture : Texture = preload("res://Assets/Textures/SSS+.png")
+
 var isOpen : bool = false
 
 func init(charts : Array[Chart]):
@@ -20,7 +21,19 @@ func openChart(chartData: Chart) -> void:
 	SceneManager.loadChartPlayer(chartData)
 
 func addDifficulty(chartData : Chart):
+	var difficultyContainer : HBoxContainer = HBoxContainer.new()
+	var difficultyResult : TextureRect = TextureRect.new()
 	var difficultyButton : Button = Button.new()
+	
 	difficultyButton.text = chartData.difficultyName
 	difficultyButton.pressed.connect(openChart.bind(chartData))
-	add_child(difficultyButton)
+	
+	# TODO Change this based on if there is a score related to this chart
+	difficultyResult.texture = placeholderTexture
+	difficultyResult.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+	
+	difficultyContainer.add_child(difficultyButton)
+	difficultyContainer.add_spacer(false)
+	difficultyContainer.add_child(difficultyResult)
+	
+	add_child(difficultyContainer)

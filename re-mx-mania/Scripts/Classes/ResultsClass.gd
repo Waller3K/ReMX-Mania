@@ -3,6 +3,9 @@ class_name Results
 
 extends Resource
 
+## The current version for saved result files!
+const VERSION : int = 1
+
 ## The current weighted score the player has recived
 var score : int = 0
 
@@ -66,3 +69,54 @@ func calculateGrade(_maxWScore : int) -> GlobalEnums.gradeEnum:
 		grade += 1
 	
 	return grade
+
+func save(chartPath : String):
+	var saveDirectory = chartPath.get_base_dir()
+	var difficultyName = chartPath.get_file().get_basename().capitalize()
+	
+	var dir = DirAccess.open(saveDirectory)
+	
+	if !dir.dir_exists(".results"):
+		dir.make_dir(".results")
+	
+	dir = DirAccess.open(saveDirectory.path_join(".results"))
+	
+	var resultFile : FileAccess
+	
+	if !dir.file_exists(difficultyName + ".remx"):
+		resultFile = FileAccess.open(dir.get_current_dir().path_join(difficultyName + ".remx"), FileAccess.WRITE)
+		# Create header for binary file
+		resultFile.store_string("REMX") # Magic number (4 bytes) Start @ Byte 0
+		resultFile.store_16(VERSION) # Version number (2 byte) Start @ Byte 4
+		resultFile.store_32(0) # Number of scores in file (4 bytes) Set to one by default Start @ Byte 6
+		
+		resultFile.close()
+	
+	resultFile = FileAccess.open(dir.get_current_dir().path_join(difficultyName + ".remx"), FileAccess.READ_WRITE)
+	
+	resultFile.seek(6) #Seek to number of scores
+	
+	var currentNumOfScores : int = resultFile.get_32() # Pushes cursor forward by 4 bytes
+	
+	resultFile.seek(6) #Seek to number of scores
+	
+	resultFile.store_32(currentNumOfScores+1) # Increments the number of scores by 1
+	
+	resultFile.seek_end()
+	
+	var now : Dictionary = Time.get_datetime_dict_from_system()
+	
+	# Storing the date and time of current score 
+	resultFile.store_16(now.year)
+	resultFile.store_8(now.month)
+	resultFile.store_8(now.day)
+	resultFile.store_8(now.hour)
+	resultFile.store_8(now.minute)
+	resultFile.store_8(now.second)
+	
+	resultFile.store_32(score)
+	
+	resultFile.store_8(int(grade))
+	
+	
+	resultFile.close()

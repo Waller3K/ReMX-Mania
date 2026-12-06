@@ -33,3 +33,5 @@ func _ready() -> void:
 		"Ok LATE: " + str(results.hitBreakdown[GlobalEnums.judgementEnum.OKLATE]) + "\n"  
 	)
 	gradeGraphic.texture = gradeTextures[results.grade]
+	
+	results.save(GlobalStates.currentChartData.getPath())

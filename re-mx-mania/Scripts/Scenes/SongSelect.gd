@@ -6,6 +6,11 @@ extends Control
 
 var activeChartList : Node
 
+## A signal that is emitted when a song's entry on the song select screen is selected.
+## It passes the activated chart's path (if applicable) and whether or not this is an activation
+## or deactivation
+signal chartListActivated(isActive : bool, activeChartPath : String)
+
 ## A helperfunction that is used to load the correct AudioStream type depending on the file type!
 ## Supports : .Ogg, .Mp3, and .wav
 func loadRawAudio(path : String) -> AudioStream:
@@ -43,12 +48,12 @@ func loadCharts() -> void:
 		var chartFolders : PackedStringArray = openDir.get_directories()
 		
 		for songFolder in chartFolders:
-			var songPath := chartDir + "/" + songFolder
+			var songPath := chartDir.path_join(songFolder)
 			var openChartFolder := DirAccess.open(songPath)
 			
 			print(songPath)
 			
-			# Puts the chart.json files in the 
+			# Puts the chart.json files in an array
 			var difficultyFiles = Array(openChartFolder.get_files()).filter(func(f): return f.get_extension() == "json")
 			
 			if difficultyFiles.is_empty():
@@ -58,7 +63,7 @@ func loadCharts() -> void:
 			
 			for difficultyFile in difficultyFiles:
 				var chart : Chart = Chart.new()
-				if chart.load(songPath + "/" + difficultyFile):
+				if chart.load(songPath.path_join(difficultyFile)):
 					songCharts.append(chart)
 			
 			if songCharts.is_empty():
@@ -114,6 +119,11 @@ func toggleCharts(chartList : Node, chartData: Chart):
 		
 		previewPlayer.stream = syncStream
 		previewPlayer.play(chartData.previewTimestamp)
+		
+		chartListActivated.emit(true, chartData.getPath())
+		
 	else:
 		previewPlayer.stop()
 		activeChartList = null
+		
+		chartListActivated.emit(false, "")
