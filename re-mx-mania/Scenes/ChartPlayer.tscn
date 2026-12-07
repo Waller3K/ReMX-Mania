@@ -36,6 +36,11 @@ font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_ao0qo"]
 font_size = 50
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 0.3372549)
+shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txxkg"]
 vertex_color_use_as_albedo = true
@@ -251,6 +256,7 @@ texture = SubResource("ViewportTexture_dalwh")
 [connection signal="chartCreated" from="Composer" to="GameObjects/MainTrack/NoteButtonNode" method="_onChartCreated"]
 [connection signal="chartEnded" from="AudioStreamPlayer" to="GameManager" method="_onChartEnded"]
 [connection signal="finished" from="AudioStreamPlayer" to="AudioStreamPlayer" method="_onFinished"]
+[connection signal="presongEnded" from="AudioStreamPlayer" to="GameObjects/MainTrack/NoteButtonNode" method="_onPresongeEnded"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="3DScene/Camera3D/UI/Debug Menu" method="_onSongUpdate"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="Input" method="_onSongUpdate"]
 [connection signal="songUpdate" from="AudioStreamPlayer" to="Judge" method="_onSongUpdate"]

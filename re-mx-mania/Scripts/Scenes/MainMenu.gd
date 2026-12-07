@@ -12,7 +12,7 @@ func _ready() -> void:
 	settingsButton.pressed.connect(_onSettings)
 	storyButton.pressed.connect(_onStory)
 	quitButton.pressed.connect(_onQuit)
-	versionLabel.text = "Pre-Alpha Version: " + str(GlobalStates.VERSION)
+	versionLabel.text = "Alpha Version: " + str(GlobalStates.VERSION)
 
 func _onSongSelect():
 	SceneManager.loadSongSelect()

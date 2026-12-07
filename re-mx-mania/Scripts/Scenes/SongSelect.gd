@@ -96,6 +96,7 @@ func toggleCharts(chartList : Node, chartData: Chart):
 	elif activeChartList != chartList:
 		activeChartList.toggle()
 		previewPlayer.stop()
+		chartListActivated.emit(false, "")
 		activeChartList = chartList
 	
 	chartList.toggle()

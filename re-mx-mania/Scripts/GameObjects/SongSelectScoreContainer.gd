@@ -2,6 +2,8 @@ extends VBoxContainer
 
 @export var parentPanel : Panel
 
+@export var gradeTextures : Array[Texture]
+
 var activeSelectedChartPath : String
 var activeResult
 
@@ -35,38 +37,41 @@ func _onChartListActivated(isActive: bool, activeChartPath: String) -> void:
 		parentPanel.visible = false
 		return
 	
-	#var index = 0
 	for file in resultFiles:
+		var absolutePath = activeChartPath.get_base_dir().path_join(".results").path_join(file)
+		var resultData = Results.loadResult(absolutePath)
 		
-		var result := FileAccess.open(activeChartPath.get_base_dir().path_join(".results").path_join(file), FileAccess.READ)
-		
-		result.seek(6) #Seeking to number of scores which is a 32 bit int
-		
-		var numOfScores = result.get_32()
-		
-		var sectionLabel : Label = Label.new()
-		
-		sectionLabel.text = file.get_basename()
-		
+		var sectionLabel : Label =  Label.new()
+		sectionLabel.text = file.capitalize().get_basename()
+		sectionLabel.add_theme_font_size_override("font_size", 32)
 		add_child(sectionLabel)
 		
-		#var scoreTextArray : Array[Label] = []
-		
-		for i in numOfScores:
-			result.seek(result.get_position() + 7) # Skip to score section
-			var newScoreLabel : Label = Label.new()
+		for i in resultData.metadata.numOfScores:
+			var scoreContainer : HBoxContainer =  HBoxContainer.new()
 			
-			newScoreLabel.text = str(result.get_32())
+			var dateLabel : Label = Label.new()
+			dateLabel.text = Time.get_datetime_string_from_datetime_dict(resultData.scores[i].timestamp, true)
+			dateLabel.add_theme_font_size_override("font_size", 24)
+			scoreContainer.add_child(dateLabel)
 			
-			result.seek(result.get_position() + 1) # Skip the grade byte
+			scoreContainer.add_spacer(false)
 			
-			add_child(newScoreLabel)
+			var scoreLabel : Label = Label.new()
+			var result : Results = resultData.scores[i].result
+			scoreLabel.text = str("Score: ", result.score)
+			scoreLabel.add_theme_font_size_override("font_size", 24)
+			scoreContainer.add_child(scoreLabel)
+			
+			scoreContainer.add_spacer(false)
+			
+			var grade : TextureRect = TextureRect.new()
+			grade.texture = gradeTextures[result.grade]
+			grade.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+			scoreContainer.add_child(grade)
+			
+			add_child(scoreContainer)
 		
 		
-		
-		#index += 1
-		
-	# TODO read from the active chart's '.results' folder and create text labels based on them!
 	
 	parentPanel.visible = true
 	

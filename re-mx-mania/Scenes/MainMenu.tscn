@@ -18,6 +18,11 @@ default_font_size = 50
 [sub_resource type="Theme" id="Theme_ujc2j"]
 default_font_size = 50
 
+[sub_resource type="LabelSettings" id="LabelSettings_xa3gg"]
+font_size = 36
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="MainMenu" type="Control" unique_id=1546806901 node_paths=PackedStringArray("songSelectButton", "settingsButton", "storyButton", "quitButton", "versionLabel")]
 layout_mode = 3
 anchors_preset = 15
@@ -124,6 +129,7 @@ layout_mode = 2
 
 [node name="Version" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1372320115]
 layout_mode = 2
+label_settings = SubResource("LabelSettings_xa3gg")
 horizontal_alignment = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1965389919]

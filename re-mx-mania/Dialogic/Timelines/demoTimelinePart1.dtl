@@ -1,4 +1,19 @@
-[background arg="res://Assets/BG Art/TEMP_Brick_wall BG.png" fade="0.0"]
+[background arg="#000000ff" fade="0.0"]
+narrator: Welcome to the first Alpha build of ReMX Mania!
+narrator: This is build offers a semi-complete vertical slice of the game and hopes to give you the player a concrete idea of what the game will become in the future!
+narrator: So with that out of the way... how good are you at rhythm games?
+- ...What's a "rhythm game"? (Beginner)
+	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Beginner.json"}"]
+- Eh I've played one or two before. (Easy)
+	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Easy.json"}"]
+- Oh yeah! I'm decent at them! (Medium)
+	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Medium.json"}"]
+- I'd say I'm pretty good at them! (Hard)
+	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Medium.json"}"]
+- Oh I LIVE in the arcades! >:D (Expert)
+	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Expert.json"}"]
+[wait time="1.0" skippable="true"]
+[background arg="res://Assets/BG Art/TEMP_Brick_wall BG.png" fade="1.0" wait="true"]
 join flatXander left
 narrator: Xander walks over to the poster and examines it.
 flatXander: Hmm… an… ‘Open call’?
@@ -11,13 +26,14 @@ narrator: Looking around the room, Xander places the rolled up poster next to hi
 narrator: He opens up his web browser and begins slowly typing in the website that was listed at the bottom of the poster
 flatXander: submit.ReMXMania.co.us… Ok got it!  Now let’s see.
 flatXander: ‘Ready to compete for your chance to become the next big thing?! Follow these simple instructions to apply to the competition!’
-flatXander: Step 1 \: Submit a demo track showcasing your best music.\
-Step 2 \: Grab a camera, and introduce yourself! Tell us your story, what inspires you, and why you should be the next big thing!\
-Step 3 \: Accept our terms and conditions and click submit!’
+flatXander: Step 1 \: Submit a demo track showcasing your best music.
+flatXander: Step 2 \: Grab a camera, and introduce yourself! Tell us your story, what inspires you, and why you should be the next big thing!
+flatXander: Step 3 \: Accept our terms and conditions and click submit!’
 flatXander: Alright. Seems easy enough.
 narrator: Xander turns on his webcam and begins his self introduction
 flatXander: Hello! I’m Xander also known by my producer name ∀T1A$.
-flatXander: I’m 22 years old, and I have always been told that I’d be destined for greatness one day. I make experimental EDM music inspired by my favorite artist Iiluminous, and hope to follow in her footsteps in becoming the next ReMX Mania champion and working with Epithetic Sounds.
+flatXander: I’m 22 years old, and I have always been told that I’d be destined for greatness one day.
+flatXander: I make experimental EDM music inspired by my favorite artist Iiluminous, and hope to follow in her footsteps in becoming the next ReMX Mania champion and working with Epithetic Sounds.
 flatXander: I’ve been making music since I was a little kid, and put on my first concerts around the neighborhood with a speaker I would borrow from my older brother's room.
 narrator: Xander chuckles to himself remembering his brother chasing him around house when he realized that his brother had taken his speaker outside
 flatXander: ...I think I’ll be the next big thing because I bring to the table a passion and hunger unlike anyone else, and because when I want something… nothing can stop me from getting it!
@@ -53,4 +69,5 @@ flatXander: Oh I’m the ridiculous one. And what’s with that voice!? That’s
 narrator: DJ Sense-A ignored Xander’s comments
 DJSenseA: BUT! With help from myself, I will transform you into a great artist! Now, go to your station there. It’s time to show me what you can do!
 leave --All--
+[signal arg="StartChart"]
 [end_timeline]

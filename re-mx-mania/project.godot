@@ -36,7 +36,6 @@ directories/dch_directory={
 "unknown": "res://Dialogic/Characters/Utils/unknown.dch"
 }
 directories/dtl_directory={
-"classDemo": "res://Dialogic/Timelines/classDemo.dtl",
 "demoTimelinePart1": "res://Dialogic/Timelines/demoTimelinePart1.dtl"
 }
 layout/style_directory={}

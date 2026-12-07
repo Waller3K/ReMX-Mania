@@ -5,6 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://sft4lfaql1cx" path="res://Scenes/GameObjects/ChartList.tscn" id="3_jwku3"]
 [ext_resource type="Script" uid="uid://bhuqgrr74hrjo" path="res://Scripts/GameObjects/SongSelectScoreContainer.gd" id="4_fn2h5"]
 [ext_resource type="Script" uid="uid://ccmud6k12ls7d" path="res://Scripts/GameObjects/SongSelectionReturnButton.gd" id="4_h1f1n"]
+[ext_resource type="Texture2D" uid="uid://cm8lpygcvg2ef" path="res://Assets/Textures/F.png" id="5_e4jhl"]
+[ext_resource type="Texture2D" uid="uid://b1gi5awpv1dbq" path="res://Assets/Textures/D.png" id="6_cpf5r"]
+[ext_resource type="Texture2D" uid="uid://h0x7tcrv18b7" path="res://Assets/Textures/C.png" id="7_r5uj3"]
+[ext_resource type="Texture2D" uid="uid://ch8y4nugn3f3n" path="res://Assets/Textures/CC.png" id="8_ijxiq"]
+[ext_resource type="Texture2D" uid="uid://c8v6v6xb1engc" path="res://Assets/Textures/B.png" id="9_gksqm"]
+[ext_resource type="Texture2D" uid="uid://dpfibbf3qvyof" path="res://Assets/Textures/BB.png" id="10_32ydw"]
+[ext_resource type="Texture2D" uid="uid://cniy6xl47d7f8" path="res://Assets/Textures/BBB.png" id="11_d2skv"]
+[ext_resource type="Texture2D" uid="uid://btes8wycemn77" path="res://Assets/Textures/A.png" id="12_jvl1h"]
+[ext_resource type="Texture2D" uid="uid://o0051cxysvl0" path="res://Assets/Textures/AA.png" id="13_q0t3e"]
+[ext_resource type="Texture2D" uid="uid://dxn27bnqxb8vh" path="res://Assets/Textures/AAA.png" id="14_u4e6r"]
+[ext_resource type="Texture2D" uid="uid://bd75acu0caklg" path="res://Assets/Textures/S.png" id="15_wit1d"]
+[ext_resource type="Texture2D" uid="uid://dy30qdtmx14dc" path="res://Assets/Textures/SS.png" id="16_sj5ne"]
+[ext_resource type="Texture2D" uid="uid://dfmfiv4kggrxj" path="res://Assets/Textures/SSS.png" id="17_n0vr1"]
+[ext_resource type="Texture2D" uid="uid://c3rmp0p3d81gr" path="res://Assets/Textures/SSS+.png" id="18_2buar"]
 
 [sub_resource type="Theme" id="Theme_dalwh"]
 default_font_size = 50
@@ -89,6 +103,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("4_fn2h5")
 parentPanel = NodePath("../../..")
+gradeTextures = Array[Texture]([ExtResource("5_e4jhl"), ExtResource("6_cpf5r"), ExtResource("7_r5uj3"), ExtResource("8_ijxiq"), ExtResource("9_gksqm"), ExtResource("10_32ydw"), ExtResource("11_d2skv"), ExtResource("12_jvl1h"), ExtResource("13_q0t3e"), ExtResource("14_u4e6r"), ExtResource("15_wit1d"), ExtResource("16_sj5ne"), ExtResource("17_n0vr1"), ExtResource("18_2buar")])
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=142095343]
 custom_minimum_size = Vector2(300, 0)

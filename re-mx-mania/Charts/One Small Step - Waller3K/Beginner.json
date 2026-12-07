@@ -4,7 +4,7 @@
 		"BGMPath": "BGM_Track.ogg",
 		"BPM": 180.0,
 		"Charter": "Waller3K",
-		"Difficulty": 0.0,
+		"Difficulty": 1.0,
 		"DifficultyName": "Beginner",
 		"Preview": 0.0,
 		"ScratchPath": "Scratch_Track.ogg",
@@ -291,22 +291,22 @@
 				"Pos": 29.3333333333333
 			},
 			{
-				"Effect": 0,
+				"Effect": 0.0,
 				"End": 45.0,
 				"Pos": 44.0
 			},
 			{
-				"Effect": 1,
+				"Effect": 1.0,
 				"End": 87.3333333333333,
 				"Pos": 85.3333333333333
 			},
 			{
-				"Effect": 3,
+				"Effect": 3.0,
 				"End": 90.3333333333333,
 				"Pos": 88.0
 			},
 			{
-				"Effect": 4,
+				"Effect": 4.0,
 				"End": 93.0,
 				"Pos": 91.0
 			}

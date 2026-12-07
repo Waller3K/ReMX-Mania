@@ -18,7 +18,7 @@ func getIsOpen() -> bool:
 	return isOpen
 
 func openChart(chartData: Chart) -> void:
-	SceneManager.loadChartPlayer(chartData)
+	SceneManager.transitionToChartPlayer(chartData)
 
 func addDifficulty(chartData : Chart):
 	var difficultyContainer : HBoxContainer = HBoxContainer.new()

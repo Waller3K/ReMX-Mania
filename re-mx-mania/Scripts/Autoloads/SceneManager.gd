@@ -1,5 +1,15 @@
 extends Node
 
+# Scene Manager states
+
+enum destinationEnum {
+	TO_SONGSELECT,
+	TO_STORY_SEGMENT,
+	TO_MAIN_MENU
+}
+
+var returnDest : destinationEnum = destinationEnum.TO_SONGSELECT
+
 ##################################################
 # This autoload script will be used to swap
 # between scenes in the game with various
@@ -9,9 +19,12 @@ extends Node
 ##################################################
 
 ## Switches to Chart Player screen with the given chart, background info, and more.
-func loadChartPlayer(chartData: Chart) -> void:
-	GlobalStates.currentChartData = chartData
+func loadChartPlayer() -> void:
 	get_tree().change_scene_to_file("res://Scenes/ChartPlayer.tscn")
+
+func transitionToChartPlayer(chartData : Chart) -> void:
+	GlobalStates.currentChartData = chartData
+	get_tree().change_scene_to_file("res://Scenes/ChartTransitionScreen.tscn")
 
 ## Switches from the chart player to the results screen takes in the current chart's results
 func loadResultsScreen(chartResults : Results) -> void:

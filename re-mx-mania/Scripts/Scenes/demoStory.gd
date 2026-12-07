@@ -1,10 +1,19 @@
 extends Node2D
 
+enum difficultyEnum {
+	BEGINNER,
+	EASY,
+	MEDIUM,
+	HARD,
+	EXPERT
+}
+
+var playerDifficultyLevel : difficultyEnum = difficultyEnum.BEGINNER
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Dialogic.signal_event.connect(_onDialogicSignal)
-	Dialogic.start("classDemo")
+	Dialogic.start("demoTimelinePart1")
 	await Dialogic.timeline_ended
 	SceneManager.loadMainMenu()
 
@@ -28,7 +37,7 @@ func _onDialogicSignal(args):
 	# Args is a string
 	if args == "StartChart":
 		if GlobalStates.currentChartData != null:
-			SceneManager.loadChartPlayer(GlobalStates.currentChartData)
+			SceneManager.transitionToChartPlayer(GlobalStates.currentChartData)
 			return
 		
 		push_error("No chart loaded into GlobalStates.currentChartData!")

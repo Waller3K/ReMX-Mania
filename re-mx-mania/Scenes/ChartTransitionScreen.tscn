@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dm536apajowmh"]
+
+[ext_resource type="Texture2D" uid="uid://cl3jstvl5sw06" path="res://icon.svg" id="1_j33b8"]
+[ext_resource type="Script" uid="uid://cf85s7ikcbrx6" path="res://Scripts/Scenes/chartTransitionScreen.gd" id="1_jh8cq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5pscq"]
+font_size = 54
+
+[sub_resource type="LabelSettings" id="LabelSettings_jh8cq"]
+font_size = 32
+
+[node name="ChartTransitionScreen" type="Control" unique_id=625525697 node_paths=PackedStringArray("SongTitleLabel", "DifficultyLabel", "albumCover")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jh8cq")
+SongTitleLabel = NodePath("SongInfoPanel/VBoxContainer/SongTitle")
+DifficultyLabel = NodePath("SongInfoPanel/VBoxContainer/Difficulty")
+albumCover = NodePath("SongInfoPanel/VBoxContainer/AlbumCover")
+
+[node name="SongInfoPanel" type="Panel" parent="." unique_id=447892071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SongInfoPanel" unique_id=1618885601]
+custom_minimum_size = Vector2(500, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SongTitle" type="Label" parent="SongInfoPanel/VBoxContainer" unique_id=308102101]
+layout_mode = 2
+text = "Song Title"
+label_settings = SubResource("LabelSettings_5pscq")
+horizontal_alignment = 1
+
+[node name="Difficulty" type="Label" parent="SongInfoPanel/VBoxContainer" unique_id=1819067157]
+layout_mode = 2
+text = "Difficulty - Difficulty Constant"
+label_settings = SubResource("LabelSettings_jh8cq")
+horizontal_alignment = 1
+
+[node name="AlbumCover" type="TextureRect" parent="SongInfoPanel/VBoxContainer" unique_id=118024934]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_j33b8")

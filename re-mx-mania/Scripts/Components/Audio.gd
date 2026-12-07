@@ -28,7 +28,7 @@ var musicTrackIndex = AudioServer.get_bus_index("Main Music")
 ###################################################
 signal songUpdate(songPosition: float)
 signal chartEnded()
-
+signal presongEnded()
 
 ## Takes in the chart's path, and the given relative path, and returns the final joined path.
 func getAbsolutePath(chartPath: String, relativePath: String) -> String:
@@ -139,6 +139,7 @@ func startMusic() -> void:
 	musicPlayer.play()
 	isPlaying = true
 	isPreSong = false
+	presongEnded.emit()
 
 
 func _onSongStarted(_timeStamp: float) -> void:

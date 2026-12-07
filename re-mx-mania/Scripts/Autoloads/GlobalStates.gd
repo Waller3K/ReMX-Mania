@@ -31,7 +31,7 @@ const 	TICK_INTERVAL	:	float 	= 0.1 # In seconds
 ## 0.01 - 0.09 is Pre-Alpha
 ## 0.1 - 0.9 is Alpha and Beta
 ## 1.0 + is final release!
-const	VERSION	 		:	float	= 0.016 # Pre-Alpha 1.6
+const	VERSION	 		:	float	= 0.100 # Alpha 1.0
 
 var isDebug : bool = false
 
