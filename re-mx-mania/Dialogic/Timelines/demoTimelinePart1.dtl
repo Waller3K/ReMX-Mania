@@ -13,6 +13,13 @@ narrator: So with that out of the way... how good are you at rhythm games?
 - Oh I LIVE in the arcades! >:D (Expert)
 	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Expert.json"}"]
 [wait time="1.0" skippable="true"]
+join introCutscenePanels (Panel 1) center
+[wait_input]
+update introCutscenePanels (Panel 2)
+[wait_input]
+update introCutscenePanels (Panel 3)
+[wait_input]
+leave introCutscenePanels
 [background arg="res://Assets/BG Art/TEMP_Brick_wall BG.png" fade="1.0" wait="true"]
 join flatXander left
 narrator: Xander walks over to the poster and examines it.
@@ -20,6 +27,9 @@ flatXander: Hmm… an… ‘Open call’?
 narrator: Xander thinks for a moment, and reaches out to the poster taking it off of the wall.
 flatXander: This could be my chance! It looks like I still have a few days before submissions close!
 leave flatXander
+narrator: He continues his journey back home.
+[background arg="#000000ff" fade="0.0"]
+[wait time="1.0"]
 [background arg="res://Assets/BG Art/XanderRoom_Flats.png" fade="0.0"]
 join flatXander left
 narrator: Looking around the room, Xander places the rolled up poster next to his bed leaned against the wall, and sits at his desk starting up his laptop.
@@ -38,10 +48,13 @@ flatXander: I’ve been making music since I was a little kid, and put on my fir
 narrator: Xander chuckles to himself remembering his brother chasing him around house when he realized that his brother had taken his speaker outside
 flatXander: ...I think I’ll be the next big thing because I bring to the table a passion and hunger unlike anyone else, and because when I want something… nothing can stop me from getting it!
 leave --All--
-[background fade="0.1" wait="true"]
+[background arg="#000000ff" fade="0.1" wait="true"]
+narrator: One week later...
+[wait time="1.0"]
 [background arg="res://Assets/BG Art/TEMP_Mansion.png" fade="0.1" wait="true"]
 join flatXander left
 narrator: Xander stands staring uncomprehendingly at the massive mansion that lays before him.
+narrator: In just these last few days since Xander's acceptance into this year's ReMX Mania competition, he thought to himself that life had completely changed.
 flatXander: ...Wow...
 unknown: Yo! You must be my new protégé ! Xander, yeah?
 narrator: Xander startles turning around to look at the source of the sudden voice.

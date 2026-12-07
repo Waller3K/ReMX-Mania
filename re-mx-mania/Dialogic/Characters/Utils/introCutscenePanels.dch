@@ -1,0 +1,49 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "Panel 1",
+&"description": "",
+&"display_name": "Intro Cutscene Panels",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Panel 1": {
+"export_overrides": {
+"image": "\"res://Assets/Cut Scene Frames/Intro/Panel 1 Thumnail.png\""
+},
+"mirror": false,
+"offset": Vector2(0, -40),
+"scale": 0.9,
+"scene": ""
+},
+"Panel 2": {
+"export_overrides": {
+"image": "\"res://Assets/Cut Scene Frames/Intro/Panel 2 Thumnail.png\""
+},
+"mirror": false,
+"offset": Vector2(0, -40),
+"scale": 0.9,
+"scene": ""
+},
+"Panel 3": {
+"export_overrides": {
+"image": "\"res://Assets/Cut Scene Frames/Intro/Panel 3 Thumnail.png\""
+},
+"mirror": false,
+"offset": Vector2(0, -40),
+"scale": 0.9,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

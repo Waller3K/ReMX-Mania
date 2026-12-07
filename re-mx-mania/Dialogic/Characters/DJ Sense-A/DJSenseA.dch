@@ -22,8 +22,8 @@
 "image": "\"res://Assets/Character Art/DJ Sense-A/DJSenseA_Front_Flat.png\""
 },
 "mirror": false,
-"offset": Vector2(0, 0),
-"scale": 1,
+"offset": Vector2(0, 200),
+"scale": 1.15,
 "scene": ""
 }
 },
