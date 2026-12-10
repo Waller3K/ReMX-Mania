@@ -83,7 +83,7 @@ var gradeThresholds : Array[float] = [
 	0.85, 	# BBB
 	0.9,  	# A
 	0.95, 	# AA
-	1.0  	# AAA
+	0.98  	# AAA
 ]
 
 var mainTrackXPos : Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
