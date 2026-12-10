@@ -1,6 +1,6 @@
 [background arg="#000000ff" fade="0.0"]
 narrator: Welcome to the first Alpha build of ReMX Mania!
-narrator: This is build offers a semi-complete vertical slice of the game and hopes to give you the player a concrete idea of what the game will become in the future!
+narrator: This build offers a semi-complete vertical slice of the game and hopes to give you the player a concrete idea of what the game will become in the future!
 narrator: So with that out of the way... how good are you at rhythm games?
 - ...What's a "rhythm game"? (Beginner)
 	[signal arg_type="dict" arg="{"Arg":"LoadChart","Path":"user://Charts/One Small Step - Waller3K/Beginner.json"}"]
@@ -45,7 +45,7 @@ flatXander: Hello! I’m Xander also known by my producer name ∀T1A$.
 flatXander: I’m 22 years old, and I have always been told that I’d be destined for greatness one day.
 flatXander: I make experimental EDM music inspired by my favorite artist Iiluminous, and hope to follow in her footsteps in becoming the next ReMX Mania champion and working with Epithetic Sounds.
 flatXander: I’ve been making music since I was a little kid, and put on my first concerts around the neighborhood with a speaker I would borrow from my older brother's room.
-narrator: Xander chuckles to himself remembering his brother chasing him around house when he realized that his brother had taken his speaker outside
+narrator: Xander chuckles to himself remembering his brother chasing him the around house when he realized that his little brother had taken his speaker outside.
 flatXander: ...I think I’ll be the next big thing because I bring to the table a passion and hunger unlike anyone else, and because when I want something… nothing can stop me from getting it!
 leave --All--
 [background arg="#000000ff" fade="0.1" wait="true"]
